@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang=”en” manifest="/cache.appcache">
+
+    <head>
+        <title>Reactive Application</title>
+        <meta charset="utf-8">
+        <style>/* These style tags are only necessary if you’re adding internal CSS */</style>
+    </head>
+
+    <body>
+        <div id="app">
+            <span>what city are you looking to travel to?</span>
+            <form @submit.prevent @input="buttonPressed = false">
+                <input type="text" v-model="destination">
+                <div>
+                    <button type="submit" @click="handleWeather()">submit</button>
+                </div>
+            </form>
+            <div>ah, so the city you want to travel to is <span v-if="buttonPressed">{{ destination }}</span></div>
+        </div>
+
+        <script type="module">
+            import {createApp} from 'https://unpkg.com/vue@3/dist/vue.esm-browser.js'
+            createApp({
+                data() {
+                    return {
+                        message: 'Hello Vue! We are CSU44000',
+                        buttonPressed: false,
+                        destination: null,
+                    }
+                },
+
+                methods:
+                {
+                    handleWeather()
+                    {
+                        fetch(`http://127.0.0.1:3000/returnWeather?city=${this.destination}`);
+                    }
+                }
+            }).mount('#app')
+        </script> <!--adding at end of html code for better performance-->
+    </body>
+</html>
